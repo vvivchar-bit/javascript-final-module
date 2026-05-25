@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Products</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0fdf4, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #111827;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1050px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 8px 0 24px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto auto;
+            gap: 12px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        input {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+            outline: none;
+            background: #f9fafb;
+        }
+
+        input:focus {
+            border-color: #22c55e;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+        }
+
+        .checkbox-block {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #addProductBtn {
+            color: white;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.22);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 18px;
+        }
+
+        .panel h2 {
+            margin: 0 0 14px;
+            font-size: 20px;
+        }
+
+        .product-card {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .product-info strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .product-info span {
+            display: block;
+            color: #6b7280;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+
+        .stock {
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .in-stock {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .out-stock {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 9px 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .stat-card.full {
+            grid-column: 1 / -1;
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+        }
+
+        .stat-card span {
+            display: block;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card strong {
+            font-size: 24px;
+        }
+
+        .stat-card.full strong {
+            color: #047857;
+            font-size: 30px;
+        }
+
+        .list {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .list h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+        }
+
+        .list ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #374151;
+            line-height: 1.8;
+        }
+
+        .error {
+            margin-bottom: 16px;
+            padding: 14px;
+            border-radius: 16px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            font-weight: 600;
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card.full {
+                grid-column: auto;
+            }
+
+            .product-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <div class="header">
+            <h1>Task 2: Обробка товарів</h1>
+            <p>
+                Програма обробляє масив товарів: показує товари в наявності,
+                суму цін позицій, найдешевший товар, кількість одиниць і повну вартість.
+            </p>
+        </div>
+
+        <div class="error" id="errorMessage"></div>
+
+        <div class="form">
+            <input id="productName" placeholder="Назва товару">
+            <input id="productPrice" type="number" placeholder="Ціна">
+            <input id="productQuantity" type="number" placeholder="Кількість">
+
+            <label class="checkbox-block">
+                <input id="productStock" type="checkbox" checked>
+                В наявності
+            </label>
+
+            <button id="addProductBtn">Додати</button>
+        </div>
+
+        <div class="layout">
+            <section class="panel">
+                <h2>Список товарів</h2>
+                <div id="productsContainer"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Результат обробки</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Позицій у наявності</span>
+                        <strong id="availableCount">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Сума цін позицій</span>
+                        <strong id="totalPrice">0 грн</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Найдешевший товар</span>
+                        <strong id="cheapestProduct">—</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Одиниць у наявності</span>
+                        <strong id="availableUnits">0 шт.</strong>
+                    </div>
+
+                    <div class="stat-card full">
+                        <span>Повна вартість товарів у наявності</span>
+                        <strong id="totalValue">0 грн</strong>
+                    </div>
+                </div>
+
+                <div class="list">
+                    <h3>Товари в наявності</h3>
+                    <ul id="availableList"></ul>
+                </div>
+
+                <div class="list">
+                    <h3>Список цін і розрахунок</h3>
+                    <ul id="priceList"></ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3 - API Client</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            min-height: 100vh;
+            padding: 30px;
+            color: #111827;
+        }
+
+        .app {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .description {
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .secondary {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 15px;
+        }
+
+        .stat span {
+            display: block;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .stat strong {
+            font-size: 22px;
+        }
+
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 180px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .success {
+            border-left: 5px solid #22c55e;
+        }
+
+        .error {
+            border-left: 5px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #111827;
+            color: #e5e7eb;
+            border-radius: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 700px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="app">
+        <h1>Task 3: API Client</h1>
+
+        <p class="description">
+            Це завдання демонструє замикання, async/await, fetch, try...catch
+            та приватний лічильник запитів.
+        </p>
+
+        <div class="buttons">
+            <button class="primary" id="getUserBtn">Отримати користувача</button>
+            <button class="secondary" id="getPostsBtn">Отримати пости</button>
+            <button class="danger" id="wrongRequestBtn">Помилковий запит</button>
+            <button class="secondary" id="clearBtn">Очистити</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span>Кількість запитів</span>
+                <strong id="requestCount">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Останній шлях</span>
+                <strong id="lastPath">—</strong>
+            </div>
+
+            <div class="stat">
+                <span>Статус</span>
+                <strong id="statusText">Очікування</strong>
+            </div>
+        </div>
+
+        <section class="result">
+            <h2>Результат запиту</h2>
+            <div id="resultContainer">
+                <div class="card">
+                    Натисніть одну з кнопок, щоб виконати запит.
+                </div>
+            </div>
+        </section>
+
+        <div class="note">
+            Функція createApiClient(baseUrl) зберігає baseUrl і requestCount
+            всередині замикання. Метод get(path) виконує fetch-запит і повертає JSON.
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

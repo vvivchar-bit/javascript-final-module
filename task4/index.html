@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 - Todo List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #1f2937;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 700px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .title-block h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #111827;
+        }
+
+        .title-block p {
+            margin: 6px 0 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .counter {
+            background: #eef2ff;
+            color: #4338ca;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        #taskInput {
+            flex: 1;
+            border: 1px solid #d1d5db;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s ease;
+            background: #f9fafb;
+        }
+
+        #taskInput:focus {
+            border-color: #6366f1;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+        #addBtn {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+        }
+
+        #addBtn:hover {
+            transform: translateY(-1px);
+        }
+
+        #addBtn:active {
+            transform: translateY(0);
+        }
+
+        #taskList {
+            padding: 0;
+            margin: 0;
+        }
+
+        .task-item {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            transition: 0.2s ease;
+        }
+
+        .task-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .status-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            flex-shrink: 0;
+            transition: 0.2s ease;
+        }
+
+        .task-text {
+            font-size: 16px;
+            word-break: break-word;
+        }
+
+        .task-item.done {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .task-item.done .status-dot {
+            background: #22c55e;
+            box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.12);
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .remove-btn {
+            border: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            color: #9ca3af;
+            background: #f9fafb;
+            border: 1px dashed #d1d5db;
+            border-radius: 16px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 640px) {
+            .controls {
+                flex-direction: column;
+            }
+
+            #addBtn {
+                width: 100%;
+            }
+
+            .task-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .remove-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="title-block">
+                <h1>Todo List</h1>
+                <p>Додавай, відмічай і видаляй свої завдання</p>
+            </div>
+            <div class="counter" id="activeInfo">Активних: 0</div>
+        </div>
+
+        <div class="controls">
+            <input id="taskInput" type="text" placeholder="Введіть нове завдання...">
+            <button id="addBtn">Додати</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

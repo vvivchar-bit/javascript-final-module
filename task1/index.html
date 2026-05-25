@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1 - Number Summary</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #111827;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 780px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .input-block {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        #numbersInput {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+            outline: none;
+            background: #f9fafb;
+            transition: 0.2s;
+        }
+
+        #numbersInput:focus {
+            border-color: #3b82f6;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #calculateBtn {
+            color: white;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.24);
+        }
+
+        #calculateBtn:hover {
+            transform: translateY(-1px);
+        }
+
+        .example-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .example-buttons button {
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 10px 14px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 16px;
+            min-height: 95px;
+        }
+
+        .card span {
+            display: block;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card strong {
+            font-size: 24px;
+            color: #111827;
+        }
+
+        .category {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #ecfdf5;
+            color: #047857;
+            font-weight: 600;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 18px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            font-weight: 600;
+        }
+
+        .explanation {
+            margin-top: 24px;
+            padding: 18px;
+            background: #f9fafb;
+            border-radius: 18px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 760px) {
+            .input-block {
+                flex-direction: column;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="app">
+        <div class="header">
+            <h1>Task 1: Статистика чисел</h1>
+            <p>
+                Введіть числа через кому або пробіл. Програма обчислює кількість чисел,
+                суму, кількість парних, найбільше число та категорію результату.
+            </p>
+        </div>
+
+        <div class="input-block">
+            <input id="numbersInput" placeholder="Наприклад: 4, 7, 2, 9">
+            <button id="calculateBtn">Обчислити</button>
+        </div>
+
+        <div class="example-buttons">
+            <button data-example="4, 7, 2, 9">Приклад 1</button>
+            <button data-example="">Порожній масив</button>
+            <button data-example="-5, 2, 1">Non-positive</button>
+            <button data-example="-10, -2, -3">Від'ємні числа</button>
+        </div>
+
+        <section id="output"></section>
+
+        <div class="explanation">
+            <strong>Що демонструється:</strong>
+            у цьому завданні використано змінні, умови, цикл <code>for...of</code>
+            та функцію <code>summarizeNumbers(numbers)</code>.
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
